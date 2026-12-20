@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><canvas class="scene" aria-hidden="true"></canvas>
+  <div class="wrap head-text">
+    <h1>About us, segments and products</h1>
+    <p>An ERP consulting and technology solutions company that helps businesses streamline operations and go digital. Aasaan ERP is our partner, alongside Solver Solutions.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Who we are</h2>
+      <p>VtrixOrbit Technologies delivers end-to-end ERP consulting, implementation, customisation, integration, training and support, shaped around each client's business.</p>
+      <p>We help organisations simplify complex processes, make better decisions and grow steadily.</p>
+    </div>
+    <div class="vm">
+      <div><h3>Our vision</h3><p>To become a leading ERP consulting partner by delivering innovative, reliable, value-driven technology solutions that empower businesses worldwide.</p></div>
+      <div><h3>Our mission</h3>
+        <ul class="tick">
+          <li>Deliver high-quality ERP consulting.</li>
+          <li>Enable digital transformation with intelligent business solutions.</li>
+          <li>Build long-term partnerships on trust, quality and innovation.</li>
+          <li>Help organisations raise efficiency and performance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% for p in partners %}
+<section class="section {{ 'tint' if loop.index is even }}" id="{{ p.name|lower|replace(' ','-') }}">
+  <div class="wrap">
+    <h2>{{ p.name }}</h2>
+    <p class="lead-dark">{{ p.line }}. Built for {{ p.who|lower }}</p>
+    {% for pr in p.products %}
+    <article class="product">
+      <div class="product-head">
+        <h3>{{ pr.name }}</h3>
+        <p class="ptitle">{{ pr.title }}</p>
+        <p>{{ pr.text }}</p>
+        <p class="ideal"><strong>Ideal for:</strong> {{ pr.ideal }}</p>
+        <a class="btn btn-sm" href="{{ url_for('contact') }}?product={{ pr.name|urlencode }}">Request a demo</a>
+      </div>
+      <ul class="caps">{% for c in pr.caps %}<li>{{ c }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="section">
+  <div class="wrap">
+    <h2>Which product fits which industry</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Industry</th><th scope="col">Recommended starting point</th></tr></thead>
+        <tbody>{% for a, b in industry_map %}<tr><th scope="row">{{ a }}</th><td>{{ b }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="small">These are starting points, not a promise that every product covers every requirement.</p>
+  </div>
+</section>
+{% endblock %}

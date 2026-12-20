@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="wrap hero-text">
+    <p class="verbs">Consult • Implement • Integrate • Optimize</p>
+    <h1>Free your business from manual work through smart automation.</h1>
+    <p class="lead">VtrixOrbit Technologies is an ERP consulting partner. We choose, set up and support the software that runs your sales, stock, accounts and production on one dashboard.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('contact') }}">Book a free consultation</a>
+      <a class="btn btn-ghost" href="{{ url_for('about') }}">See products</a>
+    </div>
+    <p class="partner-line">Partner of Aasaan ERP and Solver Solutions</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>One partner for the whole ERP journey</h2>
+      <p>Most software projects stall between the sales demo and the first real invoice. We stay with you through that gap: analysing your processes, configuring the system, moving your data, training your people and supporting you after go-live.</p>
+      <ul class="tick">
+        <li>ERP implementation and AMC</li>
+        <li>Data migration and software analysis</li>
+        <li>Customisation and third-party integration</li>
+        <li>Training and long-term support</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Two product families, one point of contact</h2>
+      {% for p in partners %}
+      <a class="row-link" href="{{ url_for('about') }}#{{ p.name|lower|replace(' ','-') }}">
+        <strong>{{ p.name }}</strong>
+        <span>{{ p.line }}. {{ p.products|length }} products.</span>
+      </a>
+      {% endfor %}
+      <p class="small">Product suitability depends on your workflow, modules and licensing. We confirm fit before you buy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Industries we serve</h2>
+    <ul class="chips">{% for i in industries %}<li>{{ i }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <h2>Why businesses choose VtrixOrbit</h2>
+    <dl class="why">
+      {% for t, d in why %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Technology should simplify business, not complicate it.</h2>
+    <a class="btn" href="{{ url_for('contact') }}">Talk to our team</a>
+  </div>
+</section>
+{% endblock %}
